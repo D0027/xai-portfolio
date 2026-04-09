@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Yadav — Image Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --surface: #111;
+  --surface2: #161616;
+  --border: #1e1e1e;
+  --accent: #00e5a0;
+  --accent2: #ff6b35;
+  --accent3: #7c3aed;
+  --text: #f0f0f0;
+  --muted: #666;
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--display);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(0,229,160,0.4);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 160px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 70%);
+  bottom: 0; left: 200px;
+  pointer-events: none;
+}
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-tag::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.hero h1 span { color: var(--accent); }
+.hero h1 .name-line {
+  display: block;
+  background: linear-gradient(135deg, #fff 0%, #999 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--muted);
+  margin: 30px 0 50px;
+  max-width: 550px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 50px;
+}
+.chip {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: all 0.3s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,160,0.05); }
+.hero-cta {
+  display: flex; gap: 20px; align-items: center;
+}
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+.btn-ghost {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.btn-ghost:hover { border-color: var(--text); }
+
+/* STATS ROW */
+.stats-row {
+  display: flex; gap: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+.stat {
+  flex: 1;
+  padding: 40px 60px;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.stat:last-child { border-right: none; }
+.stat::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+.stat:hover::before { width: 100%; }
+.stat-num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text);
+  display: block;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-num span { color: var(--accent); }
+.stat-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* SECTION BASE */
+section { padding: 120px 60px; }
+.sec-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.sec-label::before { content: '//'; color: var(--muted); }
+h2.sec-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 60px;
+}
+
+/* SKILLS GRID */
+.skills-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.skill-block {
+  background: var(--surface);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.skill-block:hover { background: var(--surface2); }
+.skill-icon {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: block;
+}
+.skill-block h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.skill-block p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.skill-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  padding: 3px 8px;
+  background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.15);
+  border-radius: 3px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 15px;
+}
+.skill-block-wide {
+  grid-column: span 2;
+}
+
+/* TOOLS */
+.tools-section { background: var(--surface); }
+.tools-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 25px 0;
+  margin-bottom: 80px;
+}
+.tools-track {
+  display: flex; gap: 50px;
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.tool-name {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.tool-name span { color: var(--accent); margin-right: 8px; }
+
+/* CASE STUDIES */
+.case-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+.case-card {
+  background: var(--surface);
+  padding: 50px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.3s;
+}
+.case-card:hover { background: var(--surface2); }
+.case-card-wide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.case-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+.case-card h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 15px;
+}
+.case-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.prompt-block {
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: #b0e8cc;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.prompt-label {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.prompt-block.bad {
+  border-left-color: var(--accent2);
+  color: #e8c0b0;
+}
+.arrow-row {
+  display: flex; align-items: center; gap: 12px;
+  margin: 15px 0;
+}
+.arrow-row::before, .arrow-row::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: var(--border);
+}
+.arrow-icon {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+.result-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 15px;
+}
+.rchip {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.rchip.green { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2); color: var(--accent); }
+.rchip.orange { background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.2); color: var(--accent2); }
+.rchip.purple { background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.2); color: #a78bfa; }
+
+/* VISUAL ANALYSIS */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.analysis-card:hover {
+  transform: translateY(-6px);
+  border-color: #333;
+}
+.analysis-img {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+.analysis-img svg {
+  width: 100%; height: 100%;
+}
+.analysis-body { padding: 28px; }
+.analysis-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.critique-item {
+  display: flex; gap: 12px;
+  margin-bottom: 10px;
+  align-items: flex-start;
+}
+.critique-badge {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.critique-badge.ok { background: rgba(0,229,160,0.1); color: var(--accent); }
+.critique-badge.fix { background: rgba(255,107,53,0.1); color: var(--accent2); }
+.critique-badge.note { background: rgba(124,58,237,0.1); color: #a78bfa; }
+.critique-text {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ABOUT */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+.about-text p strong { color: var(--text); }
+.qual-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.qual-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+.qual-item:hover { border-color: var(--accent); }
+.qual-icon {
+  font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+}
+.qual-content h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.qual-content p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* WORKFLOW */
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  position: relative;
+}
+.workflow-steps::before {
+  content: '';
+  position: absolute;
+  top: 30px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.wf-step {
+  text-align: center;
+  padding: 20px;
+}
+.wf-num {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s;
+}
+.wf-step:hover .wf-num {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+.wf-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.wf-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* CTA */
+.cta-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 120px 60px;
+}
+.cta-section h2 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 20px;
+}
+.cta-section h2 span { color: var(--accent); }
+.cta-section p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 50px;
+  max-width: 500px;
+  margin-left: auto; margin-right: auto;
+}
+.contact-chips {
+  display: flex; gap: 16px; justify-content: center;
+  flex-wrap: wrap;
+}
+.contact-link {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  text-decoration: none;
+  transition: all 0.3s;
+  display: flex; align-items: center; gap: 10px;
+}
+.contact-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* FOOTER */
+footer {
+  padding: 30px 60px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.footer-copy span { color: var(--accent); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* SVG art for analysis cards */
+.art-lighting {
+  background: linear-gradient(135deg, #1a0a00 0%, #0d0d0d 50%, #001a0d 100%);
+}
+.art-composition {
+  background: linear-gradient(135deg, #0a001a 0%, #0d0d0d 50%, #001a1a 100%);
+}
+.art-color {
+  background: linear-gradient(135deg, #001a0a 0%, #0d0d0d 50%, #1a001a 100%);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  section, .hero { padding: 80px 24px; }
+  .skills-wrapper { grid-template-columns: 1fr; }
+  .skill-block-wide { grid-column: span 1; }
+  .case-grid { grid-template-columns: 1fr; }
+  .case-card-wide { grid-column: span 1; grid-template-columns: 1fr; gap: 30px; }
+  .about-layout { grid-template-columns: 1fr; gap: 40px; }
+  .analysis-grid { grid-template-columns: 1fr; }
+  .workflow-steps { grid-template-columns: 1fr 1fr; }
+  .workflow-steps::before { display: none; }
+  .stats-row { flex-direction: column; }
+  .stat { border-right: none; border-bottom: 1px solid var(--border); }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  .hero h1 { font-size: 2.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">Deepak Yadav / Image Specialist</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="#critique">Visual Critique</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-tag fade-up">Available for xAI Image Tutor Role</div>
+  <h1 class="fade-up delay-1">
+    <span class="name-line">Deepak</span>
+    <span class="name-line">Yadav<span style="color:var(--accent)">.</span></span>
+  </h1>
+  <p class="hero-subtitle fade-up delay-2">
+    AI Image Specialist bridging prompt engineering, computer vision, and visual storytelling.
+    I train models to <em>see better</em> — crafting data that captures what makes an image <em>work</em>.
+  </p>
+  <div class="hero-chips fade-up delay-3">
+    <span class="chip active">Prompt Engineering</span>
+    <span class="chip active">Visual Critique</span>
+    <span class="chip active">Composition & Lighting</span>
+    <span class="chip active">Midjourney · Flux · SD</span>
+    <span class="chip active">Color Theory</span>
+    <span class="chip">ComfyUI Workflows</span>
+    <span class="chip">Latent Space Analysis</span>
+  </div>
+  <div class="hero-cta fade-up delay-4">
+    <a href="#work" class="btn-primary">View My Work</a>
+    <a href="#contact" class="btn-ghost">Get In Touch</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat">
+    <span class="stat-num">500<span>+</span></span>
+    <span class="stat-label">AI Images Generated & Critiqued</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">4<span>+</span></span>
+    <span class="stat-label">AI Image Platforms Mastered</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">3<span>x</span></span>
+    <span class="stat-label">Output Quality via Prompt Engineering</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Iterations. Obsessive Refinement.</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Core Competencies</div>
+  <h2 class="sec-title">Why I Fit<br>This Role.</h2>
+
+  <div class="skills-wrapper">
+    <div class="skill-block">
+      <span class="skill-icon">🎯</span>
+      <h3>Prompt Engineering</h3>
+      <p>Systematic decomposition of visual goals into precise model-native language. I understand how latent space responds to weighted tokens, negative prompts, and compositional directives.</p>
+      <span class="skill-tag">Midjourney · Flux · SD · Grok</span>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">💡</span>
+      <h3>Lighting Theory</h3>
+      <p>Deep understanding of chiaroscuro, volumetric light, rim lighting, and diffused studio setups. I can identify and correct lighting failures at the prompt level — no post-production needed.</p>
+      <span class="skill-tag">Photographic Eye</span>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">🎨</span>
+      <h3>Color Theory & Harmony</h3>
+      <p>Expert application of complementary, analogous, and triadic color schemes. I evaluate color temperature, hue tension, and saturation balance to steer model outputs toward cinematic results.</p>
+      <span class="skill-tag">Color Grading · Visual Mood</span>
+    </div>
+    <div class="skill-block skill-block-wide">
+      <span class="skill-icon">📐</span>
+      <h3>Composition & Visual Storytelling</h3>
+      <p>Rule of thirds, golden ratio, negative space, foreground framing, leading lines — I apply classical compositional principles as prompt constraints. Every image I generate tells a story with its spatial arrangement. For xAI, this means training data that teaches Grok not just <em>what</em> is in an image, but <em>why</em> it works visually.</p>
+      <span class="skill-tag">Golden Ratio · Rule of Thirds · Depth Layers</span>
+    </div>
+    <div class="skill-block">
+      <span class="skill-icon">🔬</span>
+      <h3>Visual Critique & Annotation</h3>
+      <p>Ability to articulate precisely why an image succeeds or fails — critical for labeling and annotation tasks. I speak the language of both photography and machine learning.</p>
+      <span class="skill-tag">xAI Tutor Fit ✓</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-section">
+  <div class="sec-label">Technical Stack</div>
+  <h2 class="sec-title">Tools I<br>Work With.</h2>
+
+  <div class="tools-marquee">
+    <div class="tools-track">
+      <span class="tool-name"><span>▸</span> Midjourney</span>
+      <span class="tool-name"><span>▸</span> Stable Diffusion</span>
+      <span class="tool-name"><span>▸</span> Flux</span>
+      <span class="tool-name"><span>▸</span> Grok Imagine</span>
+      <span class="tool-name"><span>▸</span> ComfyUI</span>
+      <span class="tool-name"><span>▸</span> Adobe Photoshop</span>
+      <span class="tool-name"><span>▸</span> Lightroom</span>
+      <span class="tool-name"><span>▸</span> ControlNet</span>
+      <span class="tool-name"><span>▸</span> Python</span>
+      <span class="tool-name"><span>▸</span> Diffusers (HF)</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="tool-name"><span>▸</span> Midjourney</span>
+      <span class="tool-name"><span>▸</span> Stable Diffusion</span>
+      <span class="tool-name"><span>▸</span> Flux</span>
+      <span class="tool-name"><span>▸</span> Grok Imagine</span>
+      <span class="tool-name"><span>▸</span> ComfyUI</span>
+      <span class="tool-name"><span>▸</span> Adobe Photoshop</span>
+      <span class="tool-name"><span>▸</span> Lightroom</span>
+      <span class="tool-name"><span>▸</span> ControlNet</span>
+      <span class="tool-name"><span>▸</span> Python</span>
+      <span class="tool-name"><span>▸</span> Diffusers (HF)</span>
+    </div>
+  </div>
+
+  <!-- WORKFLOW -->
+  <div class="workflow-steps">
+    <div class="wf-step">
+      <div class="wf-num">01</div>
+      <div class="wf-title">Goal Decomposition</div>
+      <div class="wf-desc">Define exact visual outcome: subject, mood, light, style, format</div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">02</div>
+      <div class="wf-title">Prompt Architecture</div>
+      <div class="wf-desc">Structure tokens by priority, apply weights, add negative constraints</div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">03</div>
+      <div class="wf-title">Generate & Compare</div>
+      <div class="wf-desc">Run parallel variations, evaluate against visual criteria</div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">04</div>
+      <div class="wf-title">Critique & Diagnose</div>
+      <div class="wf-desc">Identify what's failing: lighting, anatomy, composition, color</div>
+    </div>
+    <div class="wf-step">
+      <div class="wf-num">05</div>
+      <div class="wf-title">Iterate to Excellence</div>
+      <div class="wf-desc">Refine prompt, settings, or use img2img/inpainting to achieve goal</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="sec-label">Prompt Engineering Case Studies</div>
+  <h2 class="sec-title">Engineering<br>Visual Excellence.</h2>
+
+  <div class="case-grid">
+    <!-- Case 1 -->
+    <div class="case-card case-card-wide">
+      <div>
+        <div class="case-num">CASE STUDY / 01</div>
+        <h3>Neon Monsoon — Bharuch Street</h3>
+        <p>Goal: Hyper-realistic cinematic shot of a rainy Indian street scene with accurate light physics and atmospheric depth.</p>
+        
+        <div class="prompt-label">❌ Initial Prompt (Failed)</div>
+        <div class="prompt-block bad">"Cyberpunk street in rain, neon lights, highly detailed"</div>
+        <p style="font-size:0.8rem; color:#666; margin-bottom:15px;">Result: Flat lighting, no depth, generic aesthetic, unrealistic reflections</p>
+        
+        <div class="arrow-row"><span class="arrow-icon">▼ ENGINEERED</span></div>
+        
+        <div class="prompt-label">✅ Engineered Prompt</div>
+        <div class="prompt-block">"35mm anamorphic lens, f/1.8 shallow depth of field, volumetric fog scattering neon blue #0af and orange #ff6a00, hyper-realistic wet asphalt reflections, chiaroscuro lighting, foreground bokeh rain droplets, Indian street signage, cinematic color grade, 8K --ar 16:9 --v 6"</div>
+      </div>
+      <div>
+        <p style="color:var(--muted); font-size:0.9rem; line-height:1.7; margin-bottom:20px;"><strong style="color:var(--text);">The Engineering:</strong> By specifying lens focal length and aperture, the model calculates realistic depth of field. Explicit hex color values for neon forces accurate light scattering. "Chiaroscuro lighting" triggers Rembrandt-style shadow computation, creating the dramatic contrast missing from the initial attempt.</p>
+        <div class="result-chips">
+          <span class="rchip green">✓ Volumetric Depth</span>
+          <span class="rchip green">✓ Realistic Reflections</span>
+          <span class="rchip green">✓ Cinematic Mood</span>
+          <span class="rchip orange">Technique: Token Weighting</span>
+          <span class="rchip purple">Lens Simulation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2 -->
+    <div class="case-card">
+      <div class="case-num">CASE STUDY / 02</div>
+      <h3>Portrait — Correcting Anatomy Drift</h3>
+      <p>Identifying and fixing the model's tendency to distort facial proportions and hand anatomy.</p>
+      
+      <div class="prompt-label">❌ Problem</div>
+      <div class="prompt-block bad">"Portrait of a woman, dramatic lighting, realistic"</div>
+      <p style="font-size:0.8rem; color:#666; margin-bottom:10px;">Result: Uncanny valley eyes, distorted ear proportions</p>
+      
+      <div class="arrow-row"><span class="arrow-icon">▼ FIX APPLIED</span></div>
+      
+      <div class="prompt-label">✅ Fixed</div>
+      <div class="prompt-block">"Portrait, Rembrandt lighting, anatomically correct facial proportions, natural skin texture, catchlight in eyes, sharp iris detail --no distortion, mutation, extra fingers, bad anatomy"</div>
+      
+      <div class="result-chips">
+        <span class="rchip green">✓ Correct Anatomy</span>
+        <span class="rchip orange">Technique: Negative Prompting</span>
+      </div>
+    </div>
+
+    <!-- Case 3 -->
+    <div class="case-card">
+      <div class="case-num">CASE STUDY / 03</div>
+      <h3>Product Shot — Studio Lighting Rig</h3>
+      <p>Replicating a 3-point lighting setup for product photography with full control over shadow direction.</p>
+      
+      <div class="prompt-label">❌ Initial</div>
+      <div class="prompt-block bad">"Product photo of a perfume bottle, white background"</div>
+      <p style="font-size:0.8rem; color:#666; margin-bottom:10px;">Result: Flat, no dimensionality, shadows wrong</p>
+      
+      <div class="arrow-row"><span class="arrow-icon">▼ ENGINEERED</span></div>
+      
+      <div class="prompt-label">✅ Engineered</div>
+      <div class="prompt-block">"Commercial product photography, 3-point studio lighting, key light at 45° left, fill light diffused right, rim backlight, glass caustics, seamless white cyc backdrop, macro lens compression, ultra-sharp focus, HDRI environment"</div>
+      
+      <div class="result-chips">
+        <span class="rchip green">✓ Studio Quality</span>
+        <span class="rchip purple">Lighting Physics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL CRITIQUE -->
+<section id="critique" style="background:var(--surface);">
+  <div class="sec-label">Visual Analysis</div>
+  <h2 class="sec-title">Critiquing What<br>Makes Images Work.</h2>
+
+  <div class="analysis-grid">
+    <!-- Card 1 -->
+    <div class="analysis-card">
+      <div class="analysis-img art-lighting">
+        <!-- SVG illustration: dramatic lighting scene -->
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="rim" cx="85%" cy="30%" r="40%">
+              <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <radialGradient id="key" cx="20%" cy="20%" r="60%">
+              <stop offset="0%" stop-color="#fff8f0" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="200" fill="#0d0806"/>
+          <rect width="400" height="200" fill="url(#key)"/>
+          <ellipse cx="200" cy="110" rx="60" ry="80" fill="#1a1008"/>
+          <ellipse cx="200" cy="110" rx="60" ry="80" fill="url(#rim)" opacity="0.7"/>
+          <rect width="400" height="200" fill="url(#key)"/>
+          <text x="200" y="185" text-anchor="middle" fill="rgba(255,107,53,0.5)" font-family="monospace" font-size="9" letter-spacing="2">LIGHTING ANALYSIS</text>
+        </svg>
+      </div>
+      <div class="analysis-body">
+        <h4>Rim Lighting — Portrait Failure</h4>
+        <div class="critique-item">
+          <span class="critique-badge fix">Flaw</span>
+          <p class="critique-text">Rim lighting is at 100% intensity with no fill, creating harsh edge burn-out and destroying surface texture on the subject's cheek.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge ok">Fix</span>
+          <p class="critique-text">Add <code style="color:var(--accent); font-size:0.75rem;">soft diffused fill light, ratio 3:1 key-to-fill</code> — reduces rim to separation light, preserves skin texture.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge note">Theory</span>
+          <p class="critique-text">Effective rim lighting should define edge, not overpower — 0.5–0.7 of key intensity is the sweet spot.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="analysis-card">
+      <div class="analysis-img art-composition">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glow2" cx="38%" cy="62%" r="30%">
+              <stop offset="0%" stop-color="#00e5a0" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="200" fill="#060610"/>
+          <!-- Grid lines (rule of thirds) -->
+          <line x1="133" y1="0" x2="133" y2="200" stroke="rgba(0,229,160,0.1)" stroke-width="1"/>
+          <line x1="266" y1="0" x2="266" y2="200" stroke="rgba(0,229,160,0.1)" stroke-width="1"/>
+          <line x1="0" y1="67" x2="400" y2="67" stroke="rgba(0,229,160,0.1)" stroke-width="1"/>
+          <line x1="0" y1="133" x2="400" y2="133" stroke="rgba(0,229,160,0.1)" stroke-width="1"/>
+          <!-- Subject at power point -->
+          <circle cx="133" cy="133" r="18" fill="rgba(0,229,160,0.15)" stroke="rgba(0,229,160,0.4)" stroke-width="1"/>
+          <circle cx="133" cy="133" r="5" fill="var(--accent)" opacity="0.8"/>
+          <rect width="400" height="200" fill="url(#glow2)"/>
+          <text x="200" y="185" text-anchor="middle" fill="rgba(0,229,160,0.4)" font-family="monospace" font-size="9" letter-spacing="2">COMPOSITION ANALYSIS</text>
+        </svg>
+      </div>
+      <div class="analysis-body">
+        <h4>Golden Ratio — Landscape Win</h4>
+        <div class="critique-item">
+          <span class="critique-badge ok">Strength</span>
+          <p class="critique-text">Subject positioned at the lower-left power point of the rule of thirds grid, naturally drawing the viewer's gaze without conscious effort.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge ok">Color</span>
+          <p class="critique-text">Complementary teal and orange palette creates maximum hue contrast (180° apart on the color wheel) producing cinematic visual tension.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge note">Note</span>
+          <p class="critique-text">Foreground blur correctly uses bokeh to establish depth hierarchy — forces perception of a 3D space within a flat image.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="analysis-card">
+      <div class="analysis-img art-color">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="colorBand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff006e"/>
+              <stop offset="25%" stop-color="#ff6b35"/>
+              <stop offset="50%" stop-color="#00e5a0"/>
+              <stop offset="75%" stop-color="#00b4d8"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="200" fill="#060a06"/>
+          <rect y="80" width="400" height="8" fill="url(#colorBand)" opacity="0.6"/>
+          <rect y="86" width="400" height="1" fill="rgba(255,255,255,0.1)"/>
+          <!-- Color wheel hint -->
+          <circle cx="200" cy="95" r="40" fill="none" stroke="url(#colorBand)" stroke-width="1" opacity="0.3"/>
+          <text x="200" y="185" text-anchor="middle" fill="rgba(124,58,237,0.5)" font-family="monospace" font-size="9" letter-spacing="2">COLOR THEORY ANALYSIS</text>
+        </svg>
+      </div>
+      <div class="analysis-body">
+        <h4>Color Grading — Saturation Error</h4>
+        <div class="critique-item">
+          <span class="critique-badge fix">Flaw</span>
+          <p class="critique-text">Global saturation pushed uniformly to 100% causes chromatic clipping — reds and oranges clip to pure hue, losing all texture and volume information.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge ok">Fix</span>
+          <p class="critique-text">Use HSL selective saturation: boost shadows/midtones, pull back highlights. Preserve luma by working in perceptual color space.</p>
+        </div>
+        <div class="critique-item">
+          <span class="critique-badge note">Theory</span>
+          <p class="critique-text">Hollywood-grade color grades rarely exceed 65-70% global saturation. The eye reads contrast as richness, not raw saturation values.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About Me</div>
+  <h2 class="sec-title">The Person<br>Behind the Pixels.</h2>
+
+  <div class="about-layout">
+    <div class="about-text">
+      <p>I'm <strong>Deepak Yadav</strong> from <strong>Bharuch, Gujarat</strong> — a Computer Science engineer with a deep obsession for visual intelligence. My work sits at the intersection of machine learning and visual art: I don't just generate images, I engineer visual outcomes.</p>
+      <p>My approach to AI image generation is systematic and analytical. Every prompt is a hypothesis. Every generation is data. I iterate with the precision of a researcher and the eye of a photographer — which is exactly what training Grok's visual understanding requires.</p>
+      <p>For the <strong>xAI Image Tutor role</strong>, I bring exactly what's listed in the job description: hands-on experience with multiple AI image platforms, a framework for critiquing composition, lighting, and color, and the communication skills to articulate <em>why</em> an image works — not just that it does.</p>
+    </div>
+    <ul class="qual-list">
+      <li class="qual-item">
+        <span class="qual-icon">🎯</span>
+        <div class="qual-content">
+          <h4>Matches: Portfolio of Visual Work</h4>
+          <p>GitHub at D0027 showcasing AI image experiments, prompt engineering documentation, and visual analysis case studies.</p>
+        </div>
+      </li>
+      <li class="qual-item">
+        <span class="qual-icon">🔧</span>
+        <div class="qual-content">
+          <h4>Matches: AI Image Generation Experience</h4>
+          <p>Active on Midjourney, Flux, Stable Diffusion, and Grok Imagine. ComfyUI workflow experience for controlled generation pipelines.</p>
+        </div>
+      </li>
+      <li class="qual-item">
+        <span class="qual-icon">💬</span>
+        <div class="qual-content">
+          <h4>Matches: Critical Articulation</h4>
+          <p>Ability to diagnose and explain visual failures — lighting, composition, anatomy, color — in precise, actionable language suitable for labeling and annotation.</p>
+        </div>
+      </li>
+      <li class="qual-item">
+        <span class="qual-icon">🌐</span>
+        <div class="qual-content">
+          <h4>Matches: Remote / Part-Time Availability</h4>
+          <p>Based in India, fully eligible. Seeking part-time position with flexible hours — perfectly aligned with contractor structure.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2>Let's Train<br><span>Grok</span> Together.</h2>
+  <p>I'm ready to contribute high-quality visual annotations and help xAI build the most visually intelligent AI system in the world.</p>
+  <div class="contact-chips">
+    <a href="mailto:dy0169489@gmail.com" class="contact-link">✉ dy0169489@gmail.com</a>
+    <a href="https://github.com/D0027" target="_blank" class="contact-link">⌥ GitHub / D0027</a>
+    <a href="https://www.linkedin.com/in/deepakyadav027/" target="_blank" class="contact-link">⟡ LinkedIn</a>
+    <a href="tel:+916352737545" class="contact-link">✆ +91 63527 37545</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 <span>Deepak Yadav</span> · Bharuch, Gujarat, India</div>
+  <div class="footer-copy">Built for <span>xAI Image Tutor</span> Application</div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .skill-block, .analysis-card, .case-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(2)';
+    ring.style.width = '50px';
+    ring.style.height = '50px';
+    ring.style.borderColor = 'rgba(0,229,160,0.6)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '32px';
+    ring.style.height = '32px';
+    ring.style.borderColor = 'rgba(0,229,160,0.4)';
+  });
+});
+
+// Scroll-based fade-in for sections
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.skill-block, .case-card, .analysis-card, .qual-item, .wf-step, .stat').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
